@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Fix Portal</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+    <h1 class="logo">Civic Fix</h1>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('report-pothole')">Report Pothole</button>
+        <button onclick="showSection('request-overbridge')">Request Overbridge</button>
+        <a href="/status">
+    <button type="button">Report-status</button></a>
+        <button onclick="showSection('login')">Login</button>
+        <button onclick="showSection('register')">Register</button>
+        <a href="/admin">
+    <button type="button">Admin</button></a>
+    </nav>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="content-section active">
+        <h2>🏠 Welcome to Civic Fix</h2>
+        <p>Your one-stop portal to report civic issues and appeal requests.</p>
+
+        <div class="home-content">
+            <img src="{{ url_for('static', filename='Civic fix.jpg') }}"
+                 alt="Illustration showing civic improvement"
+                 class="home-image">
+            <br>
+            <button id="get-started-btn" onclick="showSection('report-pothole')">
+                Get Started
+            </button>
+           
+        </div>
+    </section>
+
+    <!-- REPORT POTHOLE -->
+    <section id="report-pothole" class="content-section">
+        <h2>⚠ Report a Pothole</h2>
+
+        <!-- ONLY REQUIRED ATTRIBUTES ADDED -->
+        <form id="pothole-report-form"
+              action="/report-pothole"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!"
+                        width="900px" height="450px"
+                        style="border: 1px;"
+                        allowfullscreen
+                        loading="lazy"></iframe>
+            </div>
+
+            <label>Extracted Location</label>
+            <input type="text"
+                   name="location"
+                   placeholder="Copy and Paste the location here..." />
+
+            <label>Upload Photos / Videos / Files</label>
+            <input type="file"
+                   name="attachments"
+                   multiple
+                   accept="image/*,video/*,.pdf,.doc,.docx" />
+
+            <label>Description</label>
+            <textarea name="description" rows="4" required></textarea>
+
+            <label>Severity</label>
+            <select name="severity" required>
+                <option value="">Select severity</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <button type="submit">Submit Report</button>
+        </form>
+    </section>
+
+    <!-- REQUEST OVERBRIDGE -->
+    <section id="request-overbridge" class="content-section">
+        <h2>🌉 Request an Overbridge</h2>
+
+        <form id="overbridge-request-form"
+              action="/request-overbridge"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!"
+                        width="900px" height="450px"
+                        style="border: 1px;"
+                        allowfullscreen
+                        loading="lazy"></iframe>
+            </div>
+
+            <label>Extracted Location</label>
+            <input type="text"
+                   name="location"
+                   placeholder="Copy and Paste the location here..." />
+
+            <label>Upload Photos / Videos / Files</label>
+            <input type="file"
+                   name="attachments"
+                   multiple
+                   accept="image/*,video/*,.pdf,.doc,.docx" />
+
+            <label>Description</label>
+            <textarea name="description" rows="4" required></textarea>
+
+            <button type="submit">Submit Request</button>
+        </form>
+    </section>
+
+    <!-- REPORT STATUS -->
+    <section id="report-status" class="content-section">
+        <h2>📋 Report Status</h2>
+        <p>Track the status of reported potholes and overbridge requests.</p>
+        <ul id="status-list" class="status-list">
+            <li>Pothole Report #001 — <strong>Pending</strong></li>
+            <li>Overbridge Request #005 — <strong>Under Review</strong></li>
+        </ul>
+        <div id="displaySection"></div>
+    </section>
+
+    <!-- LOGIN -->
+<section id="login" class="content-section">
+    <h2>🔑 Login</h2>
+    <form id="login-form">
+        <label>Username or Email</label>
+        <input type="text" id="username" required />
+
+        <label>Password</label>
+        <input type="password" id="password" required />
+
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="content-section">
+    <h2>📝 Register</h2>
+
+    <form id="register-form">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" required />
+
+        <label>Email Address</label>
+        <input type="email" id="reg-email" required />
+
+        <label>Password</label>
+        <input type="password" id="reg-password" required />
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+</main>
+
+<!-- ================= MODAL ================= -->
+<div id="popup-modal" class="modal">
+    <div class="modal-content">
+        <button class="close-button">&times;</button>
+        <p id="popup-message"></p>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+<p>
+    By <strong>Shubham Ashok Khodade</strong>
+    <br>1st year B.Tech student at MITAOE,Alandi.
+    Made using <strong>ChatGPT</strong> by just giving prompts. 
+</p>

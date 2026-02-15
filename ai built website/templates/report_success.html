@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Submitted</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .id-box {
+            background: #f5f5f5;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            color: green;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .copy-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .status-btn {
+            background-color: green;
+            color: white;
+        }
+
+        .close-btn {
+            background-color: red;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="modal">
+
+    <h2>✅ Report Submitted Successfully!</h2>
+
+    <p>Your Report ID:</p>
+
+    <div class="id-box" id="reportID">
+        {{ report_id }}
+    </div>
+
+    <button class="copy-btn" onclick="copyID()">📋 Copy</button>
+
+    <br><br>
+
+    <a href="/status">
+        <button class="status-btn">🔍 Check Status</button>
+    </a>
+
+    <button class="close-btn" onclick="goHome()">❌ Close</button>
+
+    <p style="font-size:14px; margin-top:15px;">
+        Please save this ID to check report status later.
+    </p>
+
+</div>
+
+<script>
+function copyID() {
+    const id = document.getElementById("reportID").innerText;
+    navigator.clipboard.writeText(id);
+    alert("Report ID copied successfully!");
+}
+
+function goHome() {
+    window.location.href = "/";
+}
+</script>
+
+</body>
+</html>

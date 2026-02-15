@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>📋 Admin Dashboard – Reports</h2>
+
+<a href="/logout">
+    <button class="logout-btn">🚪 Logout</button>
+</a>
+
+<br><br>
+
+{% if reports %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Location</th>
+        <th>Description</th>
+        <th>Severity</th>
+        <th>Images</th>
+        <th>Status</th>
+        <th>Action</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for r in reports %}
+    <tr>
+        <td>{{ r.report_id }}</td>
+        <td>{{ r.type }}</td>
+        <td>{{ r.location }}</td>
+        <td>{{ r.description }}</td>
+        <td>{{ r.severity }}</td>
+
+
+        <!-- IMAGE COLUMN -->
+        <td>
+            {% if r.image %}
+                {% set images = r.image.split(",") %}
+                {% for img in images %}
+                    <a href="/uploads/{{ img.strip() }}" target="_blank">View</a><br>
+                {% endfor %}
+            {% else %}
+                No Image
+            {% endif %}
+        </td>
+
+        <!-- STATUS -->
+        <td>
+            {% if r.status == "approved" %}
+                <span style="color:green;font-weight:bold;">Approved</span>
+            {% elif r.status == "rejected" %}
+                <span style="color:red;font-weight:bold;">Rejected</span>
+            {% else %}
+                <span style="color:orange;font-weight:bold;">Pending</span>
+            {% endif %}
+        </td>
+
+        <!-- APPROVE / REJECT -->
+        <td>
+    {% if r.status == "pending" %}
+        <a href="/update-status/{{ r.report_id }}/approved" class="btn approve-btn">✅ Approve</a>
+
+<a href="/update-status/{{ r.report_id }}/rejected" class="btn reject-btn">❌ Reject</a>
+
+    {% else %}
+        —
+    {% endif %}
+</td>
+
+
+        <!-- DELETE -->
+        <td>
+    <a href="/delete/{{ r.report_id }}" 
+       onclick="return confirm('Are you sure you want to delete this report?');">
+        <button style="background:red;color:white;">🗑 Delete</button>
+    </a>
+</td>
+
+
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>No reports found.</p>
+{% endif %}
+
+</body>
+</html>
